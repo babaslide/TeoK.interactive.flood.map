@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kautokeino – flomfare (i dag vs framtid)</title>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__title">Kautokeino – flomfare</div>
+      <div class="topbar__subtitle">
+        Interaktivt kart (Leaflet) med NVE flomsoner. Bytt mellom <b>I dag</b> og
+        <b>Framtid (klima)</b>.
+      </div>
+    </header>
+
+    <main class="layout">
+      <div id="map"></div>
+
+      <aside class="panel">
+        <section class="panel__section">
+          <h3>Lag</h3>
+          <p>
+            Bruk lagkontrollen i kartet (oppe til høyre) for å skru av/på
+            flomsoner.
+          </p>
+        </section>
+
+        <section class="panel__section">
+          <h3>Synlighet</h3>
+          <label class="range">
+            Transparens:
+            <input id="opacity" type="range" min="0" max="100" value="60" />
+            <span id="opacityValue">60%</span>
+          </label>
+        </section>
+
+        <section class="panel__section">
+          <h3>Forklaring</h3>
+          <div class="legend">
+            <div class="legend__row">
+              <span class="swatch swatch--today"></span>
+              <span>Flom i dag (200-års flom)</span>
+            </div>
+            <div class="legend__row">
+              <span class="swatch swatch--future"></span>
+              <span>Framtid (klima) (200-års flom m/ klimapålegg)</span>
+            </div>
+          </div>
+          <p class="small">
+            Datakilde: NVE Flomsoner (WMS) via Geonorge. “Klima”-laget er merket
+            i capabilities med forventet klimaendring mot år 2100 (brukes her som
+            en framtidsindikator).
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+
